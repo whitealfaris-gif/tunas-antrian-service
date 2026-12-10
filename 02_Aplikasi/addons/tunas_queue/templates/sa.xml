@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="sa_page" name="Dashboard Service Advisor">
+        <html lang="id">
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <title>Dashboard SA — <t t-out="branch.name"/></title>
+            <link rel="stylesheet" href="/tunas_queue/static/src/css/queue.css"/>
+        </head>
+        <body class="tq-app tq-sa" t-att-data-branch="branch.id">
+            <header class="tq-app-head">
+                <div class="tq-brand">
+                    <span class="tq-logo">T</span>
+                    <div>
+                        <strong>TUNAS SERVICE</strong>
+                        <small>Dashboard Service Advisor · <t t-out="branch.name"/></small>
+                    </div>
+                </div>
+                <div class="tq-sa-me">
+                    <strong id="tq-sa-me"><t t-out="user_name"/></strong>
+                    <small id="tq-sa-counter"></small>
+                    <span id="tq-conn" class="tq-conn">menghubungkan…</span>
+                </div>
+            </header>
+
+            <main class="tq-app-main tq-sa-main">
+                <section class="tq-kpis">
+                    <article><span>Menunggu</span><strong id="tq-kpi-waiting">—</strong><small id="tq-kpi-booking"></small></article>
+                    <article><span>Dipanggil</span><strong id="tq-kpi-called">—</strong><small>tiket aktif</small></article>
+                    <article><span>Dilayani</span><strong id="tq-kpi-progress">—</strong><small>di meja</small></article>
+                    <article><span>Selesai hari ini</span><strong id="tq-kpi-done">—</strong><small>termasuk gate out</small></article>
+                </section>
+
+                <section class="tq-card tq-next-card">
+                    <div class="tq-section-head">
+                        <h2>Panggil Berikutnya</h2>
+                        <span class="tq-muted">Prioritas Booking</span>
+                    </div>
+                    <div id="tq-sa-next" class="tq-next-body">Memuat antrian…</div>
+                    <button id="tq-sa-call-next" class="tq-btn tq-btn-primary" type="button">Panggil Berikutnya</button>
+                    <p id="tq-sa-error" class="tq-error" hidden="1"></p>
+                </section>
+
+                <section class="tq-card">
+                    <div class="tq-section-head"><h2>Tiket Saya</h2><span class="tq-muted" id="tq-sa-mine-count"></span></div>
+                    <ul id="tq-sa-mine" class="tq-ticket-list"></ul>
+                </section>
+
+                <section class="tq-card">
+                    <div class="tq-section-head"><h2>Antrian Menunggu</h2><span class="tq-muted">Booking → Non-Booking</span></div>
+                    <ul id="tq-sa-waiting" class="tq-ticket-list"></ul>
+                </section>
+
+                <section class="tq-card">
+                    <div class="tq-section-head"><h2>Riwayat Panggilan</h2></div>
+                    <ul id="tq-sa-recent" class="tq-recent"></ul>
+                </section>
+            </main>
+            <footer class="tq-app-foot">Aksi tercatat pada log panggilan dan audit. Waktu mengikuti zona waktu cabang.</footer>
+            <script src="/tunas_queue/static/src/js/sa.js"></script>
+        </body>
+        </html>
+    </template>
+</odoo>

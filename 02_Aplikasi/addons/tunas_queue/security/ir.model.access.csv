@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_branch_user,branch read,model_tq_branch,base.group_user,1,0,0,0
+access_branch_admin,branch admin,model_tq_branch,group_queue_admin,1,1,1,1
+access_counter_user,counter read,model_tq_counter,base.group_user,1,0,0,0
+access_counter_admin,counter admin,model_tq_counter,group_queue_admin,1,1,1,1
+access_advisor_user,advisor read,model_tq_advisor,base.group_user,1,0,0,0
+access_advisor_admin,advisor admin,model_tq_advisor,group_queue_admin,1,1,1,1
+access_ticket_security,ticket security,model_tq_ticket,group_queue_security,1,1,1,0
+access_ticket_sa,ticket sa,model_tq_ticket,group_queue_sa,1,1,1,0
+access_ticket_admin,ticket admin,model_tq_ticket,group_queue_admin,1,1,1,1
+access_call_security,call log security,model_tq_call_log,group_queue_security,1,1,1,0
+access_call_sa,call log sa,model_tq_call_log,group_queue_sa,1,1,1,0
+access_call_admin,call log admin,model_tq_call_log,group_queue_admin,1,1,1,1
+access_audit_admin,audit admin,model_tq_audit_log,group_queue_admin,1,1,1,1
+access_audit_sa,audit sa,model_tq_audit_log,group_queue_sa,1,0,0,0
+access_idms_admin,idms log admin,model_tq_idms_log,group_queue_admin,1,1,1,1
+access_idms_sa,idms log sa,model_tq_idms_log,group_queue_sa,1,0,0,0

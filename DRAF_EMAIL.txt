@@ -1,0 +1,20 @@
+Kepada: lioni@msbu.co.id
+Cc: novitrianti@msbu.co.id
+Subjek: Hasil Test Kandidat Tunas - Sistem Antrian Service Bengkel
+
+Yth. Tim Rekrutmen Tunas,
+
+Berikut hasil pengerjaan test Sistem Antrian Service Bengkel yang saya kerjakan
+pada kedua jalur (Developer dan System Analyst).
+
+- Dokumen analisis & rancangan (blueprint, matriks uji, diagram, mockup)
+- Modul aplikasi Odoo 18 (backend, dashboard antrian layar TV, halaman Security)
+- Bukti pengujian
+
+Pembahasan detail dan demo akan saya jelaskan pada kesempatan yang Bapak/Ibu
+tentukan. Terima kasih atas kesempatan mengikuti proses ini.
+
+Hormat saya,
+
+[Nama Anda]
+[Kontak Anda]

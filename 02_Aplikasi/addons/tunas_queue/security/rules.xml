@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_ticket_security" model="ir.rule">
+        <field name="name">Tiket — cabang sesuai perusahaan Security</field>
+        <field name="model_id" ref="model_tq_ticket"/>
+        <field name="domain_force">[('branch_id.company_id', '=', user.company_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_queue_security'))]"/>
+    </record>
+    <record id="rule_ticket_sa" model="ir.rule">
+        <field name="name">Tiket — cabang milik Service Advisor</field>
+        <field name="model_id" ref="model_tq_ticket"/>
+        <field name="domain_force">[('branch_id', 'in', user.tq_branch_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_queue_sa'))]"/>
+    </record>
+    <record id="rule_ticket_admin" model="ir.rule">
+        <field name="name">Tiket — admin melihat semua</field>
+        <field name="model_id" ref="model_tq_ticket"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_queue_admin'))]"/>
+    </record>
+</odoo>

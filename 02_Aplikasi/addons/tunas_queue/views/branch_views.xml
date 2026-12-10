@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_branch_list" model="ir.ui.view">
+        <field name="name">tq.branch.list</field>
+        <field name="model">tq.branch</field>
+        <field name="arch" type="xml">
+            <list string="Cabang">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="closing_hour" widget="float_time"/>
+                <field name="tolerance_days"/>
+                <field name="max_call"/>
+                <field name="timezone"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_branch_form" model="ir.ui.view">
+        <field name="name">tq.branch.form</field>
+        <field name="model">tq.branch</field>
+        <field name="arch" type="xml">
+            <form string="Cabang">
+                <header>
+                    <button name="action_regenerate_token" string="Buat Token TV Baru"
+                            type="object" class="btn-secondary"
+                            confirm="Token lama tidak berlaku. Lanjutkan?"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Identitas">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Aturan Antrian">
+                            <field name="closing_hour" widget="float_time"/>
+                            <field name="tolerance_days"/>
+                            <field name="max_call"/>
+                            <field name="timezone"/>
+                        </group>
+                    </group>
+                    <group string="Monitor TV">
+                        <field name="tv_token" password="True"/>
+                        <div colspan="2" class="text-muted">
+                            Token dipakai pada tautan /queue/tv?token=...
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_branch" model="ir.actions.act_window">
+        <field name="name">Cabang</field>
+        <field name="res_model">tq.branch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

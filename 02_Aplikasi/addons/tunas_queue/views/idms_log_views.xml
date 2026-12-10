@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_idms_log_list" model="ir.ui.view">
+        <field name="name">tq.idms_log.list</field>
+        <field name="model">tq.idms_log</field>
+        <field name="arch" type="xml">
+            <list string="Log Integrasi IDMS" decoration-danger="sync_state == 'failed'"
+                  decoration-success="sync_state == 'sent'">
+                <field name="create_date" string="Waktu"/>
+                <field name="ticket_id"/>
+                <field name="method"/>
+                <field name="endpoint"/>
+                <field name="http_status"/>
+                <field name="duration_ms"/>
+                <field name="sync_state" widget="badge"/>
+                <field name="attempts"/>
+                <field name="error" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_idms_log_form" model="ir.ui.view">
+        <field name="name">tq.idms_log.form</field>
+        <field name="model">tq.idms_log</field>
+        <field name="arch" type="xml">
+            <form string="Log Integrasi">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="ticket_id"/>
+                            <field name="method"/>
+                            <field name="endpoint"/>
+                            <field name="http_status"/>
+                            <field name="duration_ms"/>
+                        </group>
+                        <group>
+                            <field name="sync_state"/>
+                            <field name="attempts"/>
+                            <field name="next_attempt"/>
+                            <field name="idms_queue_id"/>
+                        </group>
+                    </group>
+                    <group string="Permintaan">
+                        <field name="request" widget="text"/>
+                    </group>
+                    <group string="Respons">
+                        <field name="response" widget="text"/>
+                        <field name="error" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_idms_log" model="ir.actions.act_window">
+        <field name="name">Log Integrasi IDMS</field>
+        <field name="res_model">tq.idms_log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

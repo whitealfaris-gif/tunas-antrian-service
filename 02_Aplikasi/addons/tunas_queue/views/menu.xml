@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_sa_dashboard" model="ir.actions.act_url">
+        <field name="name">Dashboard SA</field>
+        <field name="url">/queue/sa</field>
+        <field name="target">new</field>
+    </record>
+    <record id="action_security_page" model="ir.actions.act_url">
+        <field name="name">Check In Security</field>
+        <field name="url">/queue/security</field>
+        <field name="target">new</field>
+    </record>
+    <record id="action_tv_open" model="ir.actions.act_url">
+        <field name="name">Monitor TV</field>
+        <field name="url">/queue/tv/open</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_queue_root" name="Antrian Service" sequence="15"
+              groups="group_queue_security,group_queue_sa,group_queue_admin"/>
+    <menuitem id="menu_sa_dashboard" parent="menu_queue_root" name="Dashboard SA"
+              action="action_sa_dashboard" sequence="1" groups="group_queue_sa"/>
+    <menuitem id="menu_ticket" parent="menu_queue_root" name="Tiket Antrian"
+              action="action_ticket" sequence="2" groups="group_queue_sa"/>
+    <menuitem id="menu_security_checkin" parent="menu_queue_root" name="Check In Security"
+              action="action_security_page" sequence="3" groups="group_queue_security"/>
+    <menuitem id="menu_report" parent="menu_queue_root" name="Laporan"
+              action="action_ticket_report" sequence="4" groups="group_queue_admin"/>
+    <menuitem id="menu_master" parent="menu_queue_root" name="Master" sequence="10"
+              groups="group_queue_admin"/>
+    <menuitem id="menu_branch" parent="menu_master" name="Cabang" action="action_branch" sequence="1"/>
+    <menuitem id="menu_counter" parent="menu_master" name="Meja / Counter" action="action_counter" sequence="2"/>
+    <menuitem id="menu_advisor" parent="menu_master" name="Service Advisor" action="action_advisor" sequence="3"/>
+    <menuitem id="menu_tv" parent="menu_queue_root" name="Monitor TV" action="action_tv_open"
+              sequence="20" groups="group_queue_admin"/>
+    <menuitem id="menu_idms_log" parent="menu_queue_root" name="Log Integrasi IDMS"
+              action="action_idms_log" sequence="21" groups="group_queue_admin"/>
+</odoo>

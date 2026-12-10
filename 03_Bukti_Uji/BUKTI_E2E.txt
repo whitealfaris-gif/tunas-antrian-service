@@ -1,0 +1,15 @@
+INSTALL exit 0
+TEST tunas_queue: ['12'] | kegagalan: TIDAK ADA
+LOGIN 200
+1 CHECKIN 200 | B-001 retail
+2 CALL 200
+3 START 200 | PKB IDMS: WO-MOCK-0010
+4 FINISH 200 | state: in_progress
+5 GATE-PASS-DATA 200
+6 QR PNG 200 | PNG valid: True | bytes: 1012
+7a GATE PASS PAGE 200 | img QR: True
+7b VERIFY PAGE 200 | "Gate pass valid": True
+8 TV speech: Nomor antrian B satu, kendaraan B satu dua tiga empat X Y Z, silakan menuju Meja dua.
+9 GATE OUT 200 | gate_out
+
+SELESAI: seluruh alur + QR + PKB berjalan

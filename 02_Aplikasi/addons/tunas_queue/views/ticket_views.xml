@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ticket_list" model="ir.ui.view">
+        <field name="name">tq.ticket.list</field>
+        <field name="model">tq.ticket</field>
+        <field name="arch" type="xml">
+            <list string="Tiket Antrian" decoration-warning="state == 'called'"
+                  decoration-success="state in ('finished', 'gate_out')"
+                  decoration-muted="state in ('cancelled', 'no_show', 'not_served')">
+                <field name="display_number" string="Nomor"/>
+                <field name="nopol"/>
+                <field name="ticket_type" widget="badge"/>
+                <field name="customer_name" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="advisor_id" optional="show"/>
+                <field name="counter_id" optional="hide"/>
+                <field name="checkin_time" widget="datetime" optional="show"/>
+                <field name="wait_minutes" optional="show"/>
+                <field name="service_minutes" optional="hide"/>
+                <field name="idms_state" optional="hide" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ticket_kanban" model="ir.ui.view">
+        <field name="name">tq.ticket.kanban</field>
+        <field name="model">tq.ticket</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small">
+                <field name="display_number"/>
+                <field name="nopol"/>
+                <field name="ticket_type"/>
+                <field name="customer_name"/>
+                <field name="advisor_id"/>
+                <field name="counter_id"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <strong t-out="record.display_number.raw_value"/>
+                            <field name="ticket_type" widget="badge"/>
+                        </div>
+                        <div t-out="record.nopol.raw_value" class="fw-bold"/>
+                        <div t-out="record.customer_name.raw_value" class="text-muted"/>
+                        <div class="d-flex justify-content-between mt-1">
+                            <field name="advisor_id"/>
+                            <field name="counter_id"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_ticket_form" model="ir.ui.view">
+        <field name="name">tq.ticket.form</field>
+        <field name="model">tq.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Tiket Antrian">
+                <header>
+                    <button name="action_call" string="Panggil" type="object"
+                            class="btn-primary" invisible="state != 'waiting'"/>
+                    <button name="action_repeat" string="Panggil Ulang" type="object"
+                            invisible="state not in ('called', 'in_progress')"/>
+                    <button name="action_start" string="Mulai Layani" type="object"
+                            class="btn-primary" invisible="state != 'called'"/>
+                    <button name="action_finish" string="Selesai" type="object"
+                            class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_counter_call" string="Counter Call" type="object"
+                            invisible="state != 'finished'"/>
+                    <button name="action_no_show" string="Tidak Hadir" type="object"
+                            invisible="state not in ('waiting', 'called')"
+                            confirm="Tandai tiket ini tidak hadir?"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="waiting,called,in_progress,finished,gate_out"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_number" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Tiket">
+                            <field name="branch_id"/>
+                            <field name="date"/>
+                            <field name="ticket_type"/>
+                            <field name="nopol"/>
+                            <field name="customer_type"/>
+                            <field name="is_new_customer"/>
+                            <field name="state"/>
+                        </group>
+                        <group string="Pelayanan">
+                            <field name="advisor_id"/>
+                            <field name="counter_id"/>
+                            <field name="checkin_time"/>
+                            <field name="call_time"/>
+                            <field name="start_time"/>
+                            <field name="finish_time"/>
+                            <field name="gateout_time"/>
+                            <field name="call_count"/>
+                            <field name="wait_minutes"/>
+                            <field name="service_minutes"/>
+                            <field name="is_paid"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Kendaraan &amp; Customer">
+                            <group>
+                                <group>
+                                    <field name="customer_name"/>
+                                    <field name="phone"/>
+                                    <field name="vehicle_model"/>
+                                    <field name="vin"/>
+                                </group>
+                                <group>
+                                    <field name="booking_ref"/>
+                                    <field name="scheduled_arrival"/>
+                                    <field name="last_pkb_date"/>
+                                    <field name="idms_state" widget="badge"/>
+                                    <field name="idms_queue_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Panggilan">
+                            <field name="call_log_ids">
+                                <list>
+                                    <field name="called_at"/>
+                                    <field name="call_type"/>
+                                    <field name="advisor_id"/>
+                                    <field name="counter_id"/>
+                                    <field name="announced"/>
+                                    <field name="speech"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Audit">
+                            <field name="audit_ids">
+                                <list>
+                                    <field name="changed_at"/>
+                                    <field name="field_name"/>
+                                    <field name="old_value"/>
+                                    <field name="new_value"/>
+                                    <field name="user_id"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Catatan">
+                            <field name="note" placeholder="Catatan SA, alasan koreksi, atau informasi lain..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_ticket_search" model="ir.ui.view">
+        <field name="name">tq.ticket.search</field>
+        <field name="model">tq.ticket</field>
+        <field name="arch" type="xml">
+            <search string="Cari Tiket">
+                <field name="display_number"/>
+                <field name="nopol"/>
+                <field name="customer_name"/>
+                <filter name="today" string="Hari Ini" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="waiting" string="Menunggu" domain="[('state', '=', 'waiting')]"/>
+                <filter name="called" string="Dipanggil" domain="[('state', '=', 'called')]"/>
+                <filter name="finished" string="Selesai" domain="[('state', '=', 'finished')]"/>
+                <separator/>
+                <filter name="booking" string="Booking" domain="[('ticket_type', '=', 'booking')]"/>
+                <filter name="non_booking" string="Non-Booking" domain="[('ticket_type', '=', 'non_booking')]"/>
+                <group expand="0" string="Kelompok">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_advisor" string="Service Advisor" context="{'group_by': 'advisor_id'}"/>
+                    <filter name="group_date" string="Tanggal" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_ticket_pivot" model="ir.ui.view">
+        <field name="name">tq.ticket.pivot</field>
+        <field name="model">tq.ticket</field>
+        <field name="arch" type="xml">
+            <pivot string="Laporan Antrian" sample="1">
+                <field name="advisor_id" type="row"/>
+                <field name="date" type="col"/>
+                <field name="wait_minutes" type="measure" string="Waktu Tunggu"/>
+                <field name="service_minutes" type="measure" string="Waktu Layanan"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_ticket_graph" model="ir.ui.view">
+        <field name="name">tq.ticket.graph</field>
+        <field name="model">tq.ticket</field>
+        <field name="arch" type="xml">
+            <graph string="Antrian per Service Advisor" type="bar" sample="1">
+                <field name="advisor_id"/>
+                <field name="wait_minutes" type="measure" string="Waktu Tunggu"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_ticket" model="ir.actions.act_window">
+        <field name="name">Tiket Antrian</field>
+        <field name="res_model">tq.ticket</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{'search_default_today': 1}</field>
+    </record>
+    <record id="action_ticket_report" model="ir.actions.act_window">
+        <field name="name">Laporan Antrian</field>
+        <field name="res_model">tq.ticket</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_ticket_search"/>
+        <field name="context">{'search_default_today': 1}</field>
+    </record>
+</odoo>

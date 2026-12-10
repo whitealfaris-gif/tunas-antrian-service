@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cron_no_show" model="ir.cron">
+            <field name="name">Antrian: tandai No Show pada jam tutup</field>
+            <field name="model_id" ref="model_tq_ticket"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_no_show()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">10</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+        <record id="cron_daily_reset" model="ir.cron">
+            <field name="name">Antrian: tutup tiket pergantian hari</field>
+            <field name="model_id" ref="model_tq_ticket"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_daily_reset()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+        <record id="cron_outbox" model="ir.cron">
+            <field name="name">Antrian: proses outbox IDMS</field>
+            <field name="model_id" ref="model_tq_ticket"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_process_outbox()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

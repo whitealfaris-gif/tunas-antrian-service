@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="tv_page" name="Monitor TV Antrian">
+        <html lang="id">
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <title>Antrian Service — <t t-out="branch.name"/></title>
+            <link rel="stylesheet" href="/tunas_queue/static/src/css/queue.css"/>
+        </head>
+        <body class="tq-tv" t-att-data-token="token" t-att-data-branch="branch.name">
+            <div id="tq-audio-overlay" class="tq-audio-overlay">
+                <button id="tq-audio-enable" type="button">Aktifkan Suara</button>
+                <p>Tekan sekali agar panggilan suara dapat diputar.</p>
+            </div>
+            <header class="tq-tv-head">
+                <div class="tq-brand">
+                    <span class="tq-logo">T</span>
+                    <div>
+                        <strong>TUNAS SERVICE</strong>
+                        <small>ANTRIAN SERVICE BENGKEL · <t t-out="branch.name"/></small>
+                    </div>
+                </div>
+                <div class="tq-tv-label">SEDANG DIPANGGIL</div>
+                <div class="tq-tv-clock">
+                    <strong id="tq-clock">--:--</strong>
+                    <small id="tq-date"></small>
+                </div>
+            </header>
+            <main>
+                <section class="tq-hero" id="tq-hero">
+                    <div class="tq-hero-label">NOMOR ANTRIAN</div>
+                    <div class="tq-hero-number" id="tq-now-number">—</div>
+                    <div class="tq-hero-info">
+                        <strong id="tq-now-plate">Menunggu panggilan</strong>
+                        <span id="tq-now-customer"></span>
+                        <em id="tq-now-counter"></em>
+                    </div>
+                    <div class="tq-speaker" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </section>
+                <section class="tq-panels">
+                    <article class="tq-panel tq-panel-booking">
+                        <header>BOOKING <span id="tq-count-booking">0 menunggu</span></header>
+                        <ul id="tq-list-booking"></ul>
+                    </article>
+                    <article class="tq-panel tq-panel-non">
+                        <header>NON-BOOKING <span id="tq-count-non">0 menunggu</span></header>
+                        <ul id="tq-list-non"></ul>
+                    </article>
+                </section>
+            </main>
+            <footer class="tq-tv-foot">
+                <span class="tq-info">INFO</span>
+                <p>Jam layanan 08.00 – 17.00 · Harap menunggu hingga nomor dipanggil · Siapkan STNK &amp; buku servis · Customer Fleet tanpa QR, Retail wajib lunas sebelum keluar.</p>
+                <span id="tq-conn" class="tq-conn">menghubungkan…</span>
+            </footer>
+            <script src="/tunas_queue/static/src/js/tv.js"></script>
+        </body>
+        </html>
+    </template>
+
+    <template id="tv_invalid" name="Token TV tidak valid">
+        <html lang="id">
+        <head>
+            <meta charset="utf-8"/>
+            <title>Token TV tidak valid</title>
+            <link rel="stylesheet" href="/tunas_queue/static/src/css/queue.css"/>
+        </head>
+        <body class="tq-plain">
+            <div class="tq-plain-card">
+                <h1>Monitor TV belum terhubung</h1>
+                <p>Token pada tautan tidak valid atau sudah diganti. Buka <strong>Antrian Service → Monitor TV</strong> dari backend Odoo untuk memperoleh tautan terbaru.</p>
+            </div>
+        </body>
+        </html>
+    </template>
+</odoo>

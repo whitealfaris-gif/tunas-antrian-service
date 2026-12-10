@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="branch_cilandak" model="tq.branch">
+            <field name="name">Cilandak</field>
+            <field name="code">CIL</field>
+            <field name="closing_hour">17.0</field>
+            <field name="tolerance_days">2</field>
+            <field name="max_call">3</field>
+            <field name="tv_token">tunastv-demo-2026-cilandak-0001</field>
+            <field name="timezone">Asia/Jakarta</field>
+        </record>
+        <record id="counter_1" model="tq.counter">
+            <field name="name">Meja 1</field>
+            <field name="code">M01</field>
+            <field name="branch_id" ref="branch_cilandak"/>
+        </record>
+        <record id="counter_2" model="tq.counter">
+            <field name="name">Meja 2</field>
+            <field name="code">M02</field>
+            <field name="branch_id" ref="branch_cilandak"/>
+        </record>
+        <record id="counter_3" model="tq.counter">
+            <field name="name">Meja 3</field>
+            <field name="code">M03</field>
+            <field name="branch_id" ref="branch_cilandak"/>
+        </record>
+        <record id="counter_4" model="tq.counter">
+            <field name="name">Meja 4</field>
+            <field name="code">M04</field>
+            <field name="branch_id" ref="branch_cilandak"/>
+        </record>
+        <record id="advisor_admin" model="tq.advisor">
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="branch_id" ref="branch_cilandak"/>
+            <field name="counter_id" ref="counter_2"/>
+            <field name="booking_only" eval="False"/>
+        </record>
+        <record id="param_mode" model="ir.config_parameter">
+            <field name="key">tq.idms.mode</field>
+            <field name="value">mock</field>
+        </record>
+        <record id="param_timeout" model="ir.config_parameter">
+            <field name="key">tq.idms.timeout</field>
+            <field name="value">5</field>
+        </record>
+    </data>
+</odoo>

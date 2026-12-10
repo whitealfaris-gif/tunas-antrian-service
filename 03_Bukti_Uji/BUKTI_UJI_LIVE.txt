@@ -1,0 +1,49 @@
+/sessions/upbeat-laughing-galileo86229d/.local/lib/python3.10/site-packages/platformdirs/api.py:459: RuntimeDirWarning: XDG_RUNTIME_DIR is not set, falling back to /sessions/upbeat-laughing-galileo86229d/tmp/runtime-1018
+  return Path(self.user_runtime_dir)
+[0] basis data bersih dibuat
+[1] instalasi exit 0
+[2] parameter IDMS: [('tq.idms.mode', 'live'), ('tq.idms.base_url', 'http://127.0.0.1:8899'), ('tq.idms.token', 'test-token-123'), ('tq.idms.timeout', '8')]
+IDMS tiruan berjalan di 127.0.0.1:8899
+[3] server tiruan IDMS di http://127.0.0.1:8899
+[4] login 200
+
+=== SKENARIO A: ALUR NORMAL (mode live) ===
+[control] mode=normal
+  [PASS] A1 Check-in Booking (inquiry reservation live)  -- type=booking cust=Budi Santoso veh=Isuzu Panther 2022
+
+=== SKENARIO B: GATE OUT & STATUS (menunggu outbox) ===
+  [PASS] B1 Panggil Berikutnya  -- Meja 2
+  [PASS] B2 Mulai Layani -> PKB live  -- WO-LIVE-1001
+  [PASS] B3 Selesai  -- finished
+  [PASS] B4 Gate out Retail lunas  -- gate_out
+
+=== SKENARIO C: KEADAAN TIDAK ADA (fallback Non-Booking) ===
+[control] mode=normal
+  [PASS] C1 Customer tidak dikenal -> Non-Booking Customer Baru
+
+=== SKENARIO D: IDMS MATI (Edge case E7) ===
+[control] mode=down
+  [PASS] D1 IDMS mati: antrian TETAP terbit lokal  -- N-002
+[control] mode=normal
+
+=== SKENARIO E: IDMS ERROR 500 ===
+[control] mode=error500
+  [PASS] E1 IDMS 500: antrian tetap terbit (ditandai gagal/belum verifikasi)  -- unverified
+[control] mode=normal
+
+=== SKENARIO F: OTENTIKASI SALAH ===
+  [PASS] F1 Token salah: tetap dibuat lokal (tidak crash)
+[control] mode=normal
+
+===== RINGKASAN =====
+  [PASS] A1 Check-in Booking (inquiry reservation live) -- type=booking cust=Budi Santoso veh=Isuzu Panther 2022
+  [PASS] B1 Panggil Berikutnya -- Meja 2
+  [PASS] B2 Mulai Layani -> PKB live -- WO-LIVE-1001
+  [PASS] B3 Selesai -- finished
+  [PASS] B4 Gate out Retail lunas -- gate_out
+  [PASS] C1 Customer tidak dikenal -> Non-Booking Customer Baru
+  [PASS] D1 IDMS mati: antrian TETAP terbit lokal -- N-002
+  [PASS] E1 IDMS 500: antrian tetap terbit (ditandai gagal/belum verifikasi) -- unverified
+  [PASS] F1 Token salah: tetap dibuat lokal (tidak crash)
+
+TOTAL: 9 PASS, 0 FAIL dari 9 pemeriksaan

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="security_page" name="Check In Security">
+        <html lang="id">
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+            <title>Check In — <t t-out="branch.name"/></title>
+            <link rel="stylesheet" href="/tunas_queue/static/src/css/queue.css"/>
+        </head>
+        <body class="tq-app tq-security" t-att-data-branch="branch.id">
+            <header class="tq-app-head">
+                <div class="tq-brand">
+                    <span class="tq-logo">T</span>
+                    <div>
+                        <strong>TUNAS SERVICE</strong>
+                        <small>Check In · <t t-out="branch.name"/></small>
+                    </div>
+                </div>
+                <span class="tq-user"><t t-out="user_name"/></span>
+            </header>
+
+            <main class="tq-app-main">
+                <section class="tq-card">
+                    <h2>Check In Kendaraan</h2>
+                    <label for="tq-sec-nopol">Nomor Polisi</label>
+                    <input id="tq-sec-nopol" type="text" inputmode="text" autocomplete="off"
+                           placeholder="B 1234 XYZ" maxlength="12"/>
+                    <p class="tq-hint">Format: B 1234 XYZ · tanpa tanda baca</p>
+                    <button id="tq-sec-submit" class="tq-btn tq-btn-primary" type="button">
+                        Cek Booking &amp; Ambil Nomor
+                    </button>
+                    <p id="tq-sec-error" class="tq-error" hidden="1"></p>
+                </section>
+
+                <section id="tq-sec-result" class="tq-card tq-result" hidden="1">
+                    <div id="tq-sec-result-head" class="tq-result-head"></div>
+                    <div class="tq-result-number" id="tq-sec-number">—</div>
+                    <dl class="tq-result-grid">
+                        <div><dt>Nopol</dt><dd id="tq-sec-nopol-out">—</dd></div>
+                        <div><dt>Kendaraan</dt><dd id="tq-sec-vehicle">—</dd></div>
+                        <div><dt>Customer</dt><dd id="tq-sec-customer">—</dd></div>
+                        <div><dt>Check In</dt><dd id="tq-sec-time">—</dd></div>
+                    </dl>
+                    <div class="tq-result-actions">
+                        <button type="button" class="tq-btn tq-btn-ghost" onclick="window.print()">Cetak Tiket</button>
+                        <button type="button" class="tq-btn tq-btn-dark" id="tq-sec-new">Check In Baru</button>
+                    </div>
+                </section>
+
+                <section class="tq-card">
+                    <div class="tq-section-head">
+                        <h2>Check-in hari ini</h2>
+                        <span id="tq-sec-count" class="tq-muted"></span>
+                    </div>
+                    <ul id="tq-sec-list" class="tq-ticket-list"></ul>
+                </section>
+
+                <section class="tq-card">
+                    <h2>Check Out Kendaraan</h2>
+                    <p class="tq-hint">Retail wajib lunas (centang). Fleet boleh keluar tanpa lunas.</p>
+                    <div class="tq-inline">
+                        <input id="tq-out-nopol" type="text" placeholder="B 1234 XYZ"/>
+                        <label class="tq-check"><input id="tq-out-paid" type="checkbox"/> Sudah lunas</label>
+                        <button id="tq-out-submit" class="tq-btn tq-btn-dark" type="button">Check Out</button>
+                    </div>
+                    <p id="tq-out-error" class="tq-error" hidden="1"></p>
+                </section>
+            </main>
+            <footer class="tq-app-foot">Aktivitas petugas tercatat pada audit log.</footer>
+            <script src="/tunas_queue/static/src/js/security.js"></script>
+        </body>
+        </html>
+    </template>
+</odoo>

@@ -1,0 +1,36 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">Tunas Queue — Sistem Antrian Service Bengkel</h2>
+    <h3 class="oe_slogan">Check-in Security, pemanggilan SA, monitor TV bersuara, integrasi IDMS</h3>
+    <div class="oe_span12">
+      <p>Modul ini mengubah proses antrean bengkel menjadi alur yang tercatat: Security melakukan
+      check-in berdasarkan nomor polisi, sistem menentukan Booking atau Non-Booking dari IDMS,
+      menerbitkan nomor harian, menampilkannya di monitor TV, dan mencatat waktu tunggu serta
+      waktu layanan per Service Advisor.</p>
+    </div>
+  </div>
+  <div class="oe_row oe_spaced">
+    <div class="oe_span6">
+      <img class="oe_picture oe_screenshot" src="screen_tv.png" alt="Monitor TV"/>
+      <p class="text-center"><em>Rancangan monitor TV: panel Booking dan Non-Booking, panggilan aktif, suara.</em></p>
+    </div>
+    <div class="oe_span6">
+      <img class="oe_picture oe_screenshot" src="screen_sa.png" alt="Dashboard SA"/>
+      <p class="text-center"><em>Rancangan dashboard Service Advisor.</em></p>
+    </div>
+  </div>
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Fitur utama</h3>
+      <ul>
+        <li>Nomor B-001 / N-001, counter terpisah, reset harian, aman untuk check-in bersamaan.</li>
+        <li>Prioritas Booking dan SA “Khusus Booking”.</li>
+        <li>Pemanggilan dengan locking; panggil ulang, tidak hadir, transfer SA.</li>
+        <li>Monitor TV full-screen dengan suara Bahasa Indonesia (Web Speech API).</li>
+        <li>Adapter IDMS mode mock/live, timeout 5 detik, outbox dan log integrasi.</li>
+        <li>Gate out Retail/Fleet, laporan pivot dan grafik waktu tunggu/layanan per SA.</li>
+      </ul>
+      <p>Tautan: <code>/queue/security</code>, <code>/queue/sa</code>, <code>/queue/tv?token=...</code></p>
+    </div>
+  </div>
+</section>

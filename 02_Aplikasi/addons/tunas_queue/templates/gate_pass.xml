@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="gate_pass_page" name="Gate Pass Retail">
+        <html lang="id">
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <title>Gate Pass — <t t-out="ticket.display_number"/></title>
+            <link rel="stylesheet" href="/tunas_queue/static/src/css/queue.css"/>
+        </head>
+        <body class="tq-app tq-gate">
+            <header class="tq-app-head">
+                <div class="tq-brand">
+                    <span class="tq-logo">T</span>
+                    <div>
+                        <strong>TUNAS SERVICE</strong>
+                        <small>Gate Pass · <t t-out="ticket.branch_id.name"/></small>
+                    </div>
+                </div>
+                <span class="tq-user">Lunas</span>
+            </header>
+            <main class="tq-app-main">
+                <section class="tq-card tq-gate-card">
+                    <p class="tq-gate-label">GATE PASS · CUSTOMER RETAIL</p>
+                    <h1 class="tq-gate-number"><t t-out="ticket.display_number"/></h1>
+                    <p class="tq-gate-nopol"><t t-out="ticket.nopol"/></p>
+                    <p class="tq-gate-customer"><t t-esc="ticket.customer_name or ''"/></p>
+                    <div class="tq-gate-qr">
+                        <img class="tq-gate-qr-img"
+                             t-att-src="'/queue/security/gate-pass-qr/' + ticket.gate_pass_token"
+                             alt="QR Gate Pass" width="220" height="220"/>
+                    </div>
+                    <p class="tq-gate-hint">Tunjukkan QR ini ke Security untuk keluar.</p>
+                    <div class="tq-result-actions">
+                        <button type="button" class="tq-btn tq-btn-ghost" onclick="window.print()">Cetak Gate Pass</button>
+                    </div>
+                </section>
+            </main>
+            <footer class="tq-app-foot">Gate pass hanya berlaku untuk kendaraan ini dan tiket yang sudah lunas.</footer>
+        </body>
+        </html>
+    </template>
+
+    <template id="gate_pass_verify" name="Verifikasi Gate Pass">
+        <html lang="id">
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <title>Verifikasi Gate Pass</title>
+            <link rel="stylesheet" href="/tunas_queue/static/src/css/queue.css"/>
+        </head>
+        <body class="tq-app tq-gate">
+            <header class="tq-app-head">
+                <div class="tq-brand">
+                    <span class="tq-logo">T</span>
+                    <div>
+                        <strong>TUNAS SERVICE</strong>
+                        <small>Verifikasi Gate Pass</small>
+                    </div>
+                </div>
+            </header>
+            <main class="tq-app-main">
+                <section class="tq-card tq-gate-card">
+                    <p class="tq-gate-ok">✓ Gate pass valid</p>
+                    <h1 class="tq-gate-number"><t t-out="ticket.display_number"/></h1>
+                    <p class="tq-gate-nopol"><t t-out="ticket.nopol"/></p>
+                    <p class="tq-gate-customer"><t t-esc="ticket.customer_name or ''"/></p>
+                    <p class="tq-gate-hint">Retail · sudah lunas · siap Gate Out</p>
+                    <div class="tq-result-actions">
+                        <a class="tq-btn tq-btn-dark" t-att-href="'/queue/security'">Kembali ke Check Out</a>
+                    </div>
+                </section>
+            </main>
+        </body>
+        </html>
+    </template>
+
+    <template id="gate_pass_invalid" name="Gate Pass tidak valid">
+        <html lang="id">
+        <head>
+            <meta charset="utf-8"/>
+            <title>Gate Pass tidak valid</title>
+            <link rel="stylesheet" href="/tunas_queue/static/src/css/queue.css"/>
+        </head>
+        <body class="tq-plain">
+            <div class="tq-plain-card">
+                <h1>Gate pass tidak ditemukan</h1>
+                <p>QR tidak valid, tiket belum selesai, atau kendaraan bukan customer Retail.
+                   Periksa kembali atau gunakan menu Check Out dengan nomor polisi.</p>
+            </div>
+        </body>
+        </html>
+    </template>
+</odoo>

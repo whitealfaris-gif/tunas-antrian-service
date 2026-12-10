@@ -1,0 +1,43 @@
+{
+ "odoo": "18.0",
+ "postgres": "16.2",
+ "module": [
+  [
+   "tunas_queue",
+   "installed"
+  ]
+ ],
+ "modules_total": 683,
+ "rows": {
+  "tq_branch": 1,
+  "tq_counter": 4,
+  "tq_advisor": 1,
+  "tq_ticket": 3,
+  "tq_call_log": 4,
+  "tq_idms_log": 10,
+  "tq_audit_log": 0
+ },
+ "tickets": [
+  [
+   "B-001",
+   "B 1234 XYZ",
+   "booking",
+   "gate_out",
+   1
+  ],
+  [
+   "N-001",
+   "B 8891 KAA",
+   "non_booking",
+   "finished",
+   1
+  ],
+  [
+   "N-002",
+   "B 7777 NEW",
+   "non_booking",
+   "waiting",
+   0
+  ]
+ ]
+}

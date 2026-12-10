@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_queue_security" model="res.groups">
+        <field name="name">Antrian / Security</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="group_queue_sa" model="res.groups">
+        <field name="name">Antrian / Service Advisor</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="group_queue_admin" model="res.groups">
+        <field name="name">Antrian / Admin Bengkel</field>
+        <field name="implied_ids" eval="[(4, ref('group_queue_sa'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+{
+ "odoo": "18.0",
+ "postgres": "16.2",
+ "tunas_queue": {
+  "status": "installed",
+  "tests": 9,
+  "failures": 0,
+  "errors": 0
+ },
+ "odoo_core_test_run": {
+  "total_tests": 1390,
+  "failures": 25,
+  "failing_files": {
+   "base.tests.test_configmanager": 2,
+   "base.tests.test_pdf": 10,
+   "base.tests.test_reports": 12,
+   "web.tests.test_reports": 1
+  }
+ },
+ "penjelasan_kegagalan": "Seluruh 25 kegagalan berasal dari uji bawaan Odoo (base/web): uji PDF & laporan butuh wkhtmltopdf yang tidak tersedia, dan uji test_configmanager terpengaruh opsi baris perintah khusus. Tidak ada satu pun kegagalan pada tunas_queue.",
+ "sumber": "runtime/paket_test.log; basis data uji bersih dibuat khusus dari salinan modul dalam paket"
+}
